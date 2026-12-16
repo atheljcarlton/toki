@@ -5,7 +5,7 @@
 <h1 align="center">toki</h1>
 
 <p align="center">
-  <em>a cozy, frontier-grade Byte-Level BPE tokenizer &amp; visual lab built from scratch</em>
+  <em>A modern Byte-Level BPE tokenizer and visual lab built from first principles.</em>
 </p>
 
 <p align="center">

@@ -48,10 +48,17 @@ from frontier_tokenizer.trainer import (
     train_bpe_naive,
 )
 from frontier_tokenizer.utf8_levels import UTF8_QUEST_LEVELS
+from frontier_tokenizer.visual_session import (
+    DEFAULT_VISUAL_CORPUS,
+    CorpusChunkView,
+    VisualCountSession,
+)
 
 __all__ = [
     "CL100K_PATTERN",
+    "CorpusChunkView",
     "CorpusProfile",
+    "DEFAULT_VISUAL_CORPUS",
     "EncodeStepEvent",
     "FrontierTokenizer",
     "GPT2_PATTERN",
@@ -71,6 +78,7 @@ __all__ = [
     "TokenizerMetrics",
     "TrainingResult",
     "UTF8_QUEST_LEVELS",
+    "VisualCountSession",
     "compile_pattern",
     "download_standard_corpus",
     "evaluate_tokenizer",

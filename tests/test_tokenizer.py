@@ -11,6 +11,7 @@ from frontier_tokenizer import (
     UTF8_QUEST_LEVELS,
     FrontierTokenizer,
     LiveBPESession,
+    VisualCountSession,
     compile_pattern,
     evaluate_tokenizer,
     format_token_pieces,
@@ -439,10 +440,50 @@ def test_live_trainer_ui_steps_pauses_and_tokenizes(tk_root) -> None:
         app.probe_box.delete("1.0", "end")
         app.probe_box.insert("1.0", "Modern tokenizers 🦀!")
         app._render_live_tokenization()
-        assert "Round-Trip: EXACT" in app.tok_metrics_lbl.cget("text")
+        assert "Exact" in app.tok_metrics_lbl.cget("text")
 
         app._reset_session()
         assert app.session.vocab_size == 256
+
+        # Switch to Visual Count mode and step through corpus scan -> select -> mint -> apply
+        app._set_mode("visual")
+        win.update_idletasks()
+        assert app.visual_session.phase == "scan"
+        app._step_full_round()
+        win.update_idletasks()
+        assert app.visual_session.num_merges == 1
+        assert app.visual_session.phase == "apply"
+        app._set_mode("fast")
     finally:
         win.destroy()
+
+
+def test_visual_count_session_4_phase_cycle_matches_bpe() -> None:
+    tiny = ["low low low low low", "lower lower", "newest newest newest newest newest newest"]
+    vs = VisualCountSession(tiny, pattern="o200k", target_vocab_size=262, min_frequency=1)
+    assert vs.phase == "scan"
+    assert vs.vocab_size == 256
+
+    # Walk through all chunks in round 1 until 'select' lights up ('w','e') at count 8
+    while vs.phase == "scan":
+        vs.step_micro()
+    assert vs.phase == "select"
+    assert vs.winner_pair == (ord("w"), ord("e"))
+    assert vs.winner_freq == 8
+
+    # Select -> Mint (#256) -> Apply (corpus re-tokenized with #256)
+    assert vs.step_micro() == "mint"
+    assert vs.vocab_size == 257
+    assert vs.minted_event is not None
+    assert vs.minted_event.merged_repr == "'we'"
+
+    assert vs.step_micro() == "apply"
+    assert any(256 in ch for ch in vs.chunks)
+    assert len(vs.touched_chunks) == 8  # 2x " lower" + 6x " newest"
+
+    # Complete remaining merges and verify exact match with train_bpe()
+    while not vs.finished:
+        vs.step_round()
+    ref = train_bpe(tiny, vocab_size=262, pattern="o200k", min_frequency=1)
+    assert vs.merges == ref.merges
 

@@ -1,0 +1,46 @@
+[project]
+name = "toki"
+version = "0.1.0"
+description = "A cozy, frontier-grade Byte-Level BPE tokenizer and interactive desktop lab built from first principles."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = ["tokenizer", "bpe", "byte-level-bpe", "utf8", "llm", "nlp", "tiktoken"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "regex>=2024.11.6",
+]
+
+[project.urls]
+Repository = "https://github.com/atheljcarlton/toki"
+
+[project.scripts]
+toki = "frontier_tokenizer.live_trainer_ui:main"
+toki-lab = "frontier_tokenizer.desktop_ui:main"
+toki-quest = "frontier_tokenizer.desktop_ui:main_quest"
+toki-utf8 = "frontier_tokenizer.desktop_ui:main_utf8_quest"
+frontier-tokenizer-live = "frontier_tokenizer.live_trainer_ui:main"
+frontier-tokenizer-lab = "frontier_tokenizer.desktop_ui:main"
+frontier-tokenizer-quest = "frontier_tokenizer.desktop_ui:main_quest"
+frontier-tokenizer-utf8 = "frontier_tokenizer.desktop_ui:main_utf8_quest"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/frontier_tokenizer"]

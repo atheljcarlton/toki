@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="toki pixel-art banner" width="760" />
+  <img src="assets/banner.jpg" alt="toki pixel-art banner" width="460" />
 </p>
 
 <h1 align="center">toki</h1>

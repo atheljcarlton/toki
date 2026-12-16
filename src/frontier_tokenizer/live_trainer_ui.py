@@ -428,10 +428,7 @@ class LiveTrainerApp:
         if self.last_event is not None:
             ev = self.last_event
             self.winner_banner.configure(
-                text=(
-                    f"MINTED #{ev.new_id}: ({ev.left_repr} + {ev.right_repr}) -> {ev.merged_repr}  "
-                    f"|  freq {ev.frequency:,}  |  {ev.touched_words:,} words"
-                )
+                text=f"MINTED #{ev.new_id}: {ev.left_repr}+{ev.right_repr} -> {ev.merged_repr}  (freq {ev.frequency:,})"
             )
         elif next_w is not None:
             (a, b), cnt = next_w

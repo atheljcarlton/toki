@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="toki pixel-art banner" width="460" />
+  <img src="assets/banner.png" alt="toki pixel-art banner" width="420" />
 </p>
 
 <h1 align="center">toki</h1>
 
 <p align="center">
-  <em>A modern Byte-Level BPE tokenizer and visual lab built from first principles.</em>
+  <em>A Byte-Level BPE tokenizer and interactive desktop lab.</em>
 </p>
 
 <p align="center">
@@ -14,7 +14,11 @@
 
 ---
 
-**toki** implements the full modern tokenization stack from first principles—raw UTF-8 bytes (`0..255`), Unicode-aware regex pre-tokenization, exact indexed max-heap BPE training, $O(n \log n)$ min-heap rank encoding, prompt-injection-safe special tokens, and incremental streaming UTF-8 decoding—paired with native desktop apps to watch every step happen live.
+**toki** implements a Byte-Level BPE tokenization pipeline—raw UTF-8 bytes (`0..255`), Unicode-aware regex pre-tokenization, indexed max-heap BPE training, $O(n \log n)$ min-heap rank encoding, special-token handling, and incremental streaming UTF-8 decoding—paired with native desktop apps to inspect every step live.
+
+<p align="center">
+  <img src="assets/preview.png" alt="toki Live BPE Trainer Studio in use" width="840" />
+</p>
 
 ---
 

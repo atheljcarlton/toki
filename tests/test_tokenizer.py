@@ -313,23 +313,33 @@ def test_tiny_and_standard_corpora_modes() -> None:
     assert "wikitext2" in label.lower() or "built-in" in label.lower()
 
 
-def test_desktop_ui_steps_cleanly() -> None:
+@pytest.fixture(scope="module")
+def tk_root():
     import tkinter as tk
-    from frontier_tokenizer.desktop_ui import TokenizerLabApp
 
     root = tk.Tk()
     root.withdraw()
+    yield root
+    root.destroy()
+
+
+def test_desktop_ui_steps_cleanly(tk_root) -> None:
+    import tkinter as tk
+    from frontier_tokenizer.desktop_ui import TokenizerLabApp
+
+    win = tk.Toplevel(tk_root)
+    win.withdraw()
     try:
-        app = TokenizerLabApp(root, initial_preset="tiny")
-        root.update_idletasks()
+        app = TokenizerLabApp(win, initial_preset="tiny")
+        win.update_idletasks()
         total = len(app.sim_data["steps"])
         assert total > 20
         for _ in range(total - 1):
             app._step_next()
-        root.update_idletasks()
+        win.update_idletasks()
         assert app.step_idx == total - 1
         app._apply_preset("realistic", run=True)
-        root.update_idletasks()
+        win.update_idletasks()
         assert app.sim_data["summary"]["vocab_size"] >= 1536
         app._toggle_center_view("corpus")
         app._toggle_center_view("learn")
@@ -341,16 +351,16 @@ def test_desktop_ui_steps_cleanly() -> None:
         # Exercise Tokenizer Quest and UTF-8 Quest across all 7 levels each
         for track, lvls in (("bpe", QUEST_LEVELS), ("utf8", UTF8_QUEST_LEVELS)):
             app._enter_quest_mode(track)
-            root.update_idletasks()
+            win.update_idletasks()
             for idx in range(len(lvls)):
                 app._select_quest_level(idx)
                 app._quest_show_hint()
                 app._quest_load_solution()
-                root.update_idletasks()
+                win.update_idletasks()
                 assert app.quest_tracks[track]["results"][lvls[idx].number].passed is True
         app._apply_preset("tiny", run=True)
     finally:
-        root.destroy()
+        win.destroy()
 
 
 @pytest.mark.parametrize("level", QUEST_LEVELS + UTF8_QUEST_LEVELS, ids=lambda lvl: lvl.key)
@@ -407,18 +417,18 @@ def test_live_bpe_session_matches_train_bpe_and_tokenizes_mid_training() -> None
     assert sess.num_merges == 0
 
 
-def test_live_trainer_ui_steps_pauses_and_tokenizes() -> None:
+def test_live_trainer_ui_steps_pauses_and_tokenizes(tk_root) -> None:
     import tkinter as tk
     from frontier_tokenizer.live_trainer_ui import LiveTrainerApp
 
     sess = LiveBPESession.from_texts(
         get_realistic_corpus(repeat=2), target_vocab_size=300, pattern="o200k"
     )
-    root = tk.Tk()
-    root.withdraw()
+    win = tk.Toplevel(tk_root)
+    win.withdraw()
     try:
-        app = LiveTrainerApp(root, session=sess, target_vocab_size=300)
-        root.update_idletasks()
+        app = LiveTrainerApp(win, session=sess, target_vocab_size=300)
+        win.update_idletasks()
         assert app.session is not None
         assert app.session.vocab_size == 256
 
@@ -434,5 +444,5 @@ def test_live_trainer_ui_steps_pauses_and_tokenizes() -> None:
         app._reset_session()
         assert app.session.vocab_size == 256
     finally:
-        root.destroy()
+        win.destroy()
 

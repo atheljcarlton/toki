@@ -1,5 +1,5 @@
 """
-frontier_tokenizer: A clean, modern Byte-Level BPE tokenizer from first principles.
+frontier_tokenizer: A Byte-Level BPE tokenizer and interactive desktop lab.
 """
 
 from frontier_tokenizer.corpus import (

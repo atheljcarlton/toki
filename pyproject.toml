@@ -1,7 +1,7 @@
 [project]
 name = "toki"
 version = "0.1.0"
-description = "A modern Byte-Level BPE tokenizer and interactive desktop lab built from first principles."
+description = "A Byte-Level BPE tokenizer and interactive desktop lab."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"

@@ -381,14 +381,14 @@ UTF8_QUEST_LEVELS: tuple[QuestLevel, ...] = (
         ),
         starter_code=(
             "def encode_utf8(text: str) -> bytes:\n"
-            '    """Encode any Python str into UTF-8 bytes from first principles."""\n'
+            '    """Encode any Python str into UTF-8 bytes."""\n'
             "    out = bytearray()\n"
             "    # TODO: encode ord(ch) for each character in `text`\n"
             "    return bytes(out)\n"
         ),
         solution_code=(
             "def encode_utf8(text: str) -> bytes:\n"
-            '    """Encode any Python str into UTF-8 bytes from first principles."""\n'
+            '    """Encode any Python str into UTF-8 bytes."""\n'
             "    out = bytearray()\n"
             "    for ch in text:\n"
             "        cp = ord(ch)\n"
